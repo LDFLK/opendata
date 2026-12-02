@@ -91,11 +91,11 @@
     <hr style="border:none; border-top:1px solid #f3f4f6; margin-bottom:1.25rem;" />
 
     <!-- Filter & Sort Bar -->
-    <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
-      <span style="font-size:0.8rem; color:#6b7280; font-weight:500; margin-right:0.25rem;">Filter by</span>
+    <div class="pub-filter-bar">
+      <span class="pub-filter-bar__label">Filter by</span>
 
       <!-- Type — options driven by _data/pub_filters.yml -->
-      <div class="pub-filter-wrap">
+      <div class="pub-filter-wrap pub-filter-wrap--stretch">
         <i data-lucide="layout-grid" class="pub-filter-icon"></i>
         <span id="label-type" class="pub-filter-label">Type</span>
         <select aria-labelledby="label-type" class="pub-filter-select pub-type-select">
@@ -122,7 +122,7 @@
         {% endunless %}
       {% endfor %}
       {% assign year_list = all_years | split: "," | sort | reverse | uniq %}
-      <div class="pub-filter-wrap">
+      <div class="pub-filter-wrap pub-filter-wrap--stretch">
         <i data-lucide="calendar" class="pub-filter-icon"></i>
         <span id="label-date" class="pub-filter-label">Date</span>
         <select aria-labelledby="label-date" class="pub-filter-select pub-year-select">
@@ -137,7 +137,7 @@
       </div>
 
       <!-- Project — options driven by _data/pub_filters.yml -->
-      <div class="pub-filter-wrap">
+      <div class="pub-filter-wrap pub-filter-wrap--stretch">
         <i data-lucide="folder" class="pub-filter-icon"></i>
         <span id="label-project" class="pub-filter-label">Project</span>
         <select aria-labelledby="label-project" class="pub-filter-select pub-project-select">
@@ -149,8 +149,8 @@
         <i data-lucide="chevron-down" class="pub-filter-chevron"></i>
       </div>
 
-      <!-- Sort pushed right -->
-      <div class="pub-filter-wrap" style="margin-left:auto;">
+      <!-- Sort pushed right on desktop, own row on mobile -->
+      <div class="pub-filter-wrap pub-filter-bar__sort">
         <i data-lucide="arrow-up-down" class="pub-filter-icon"></i>
         <span id="label-sort" class="pub-filter-label">Sort</span>
         <select aria-labelledby="label-sort" class="pub-filter-select pub-sort-select">
