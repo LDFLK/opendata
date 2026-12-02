@@ -19,10 +19,18 @@
     <script async src="https://cse.google.com/cse.js?cx=407cce9ca5a3d40ce"></script>
 
     <!-- Custom search input — fully styleable -->
-    <div style="margin-bottom:1.5rem; position:relative;">
-      <input id="pub-search-input" type="text" placeholder="Search publications…"
-        style="width:100%; padding:0.6rem 1rem 0.6rem 2.5rem; border:1px solid #e5e7eb; border-radius:0.5rem; font-size:0.875rem; color:#374151; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,0.05); outline:none; box-sizing:border-box; font-family:inherit;">
-      <svg style="position:absolute; left:0.9rem; top:50%; transform:translateY(-50%); color:#9ca3af; pointer-events:none;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <div style="margin-bottom:1.5rem; display:flex; align-items:stretch; gap:0.5rem;">
+      <div style="position:relative; flex:1;">
+        <input id="pub-search-input" type="text" placeholder="Search publications…"
+          style="width:100%; padding:0.6rem 1rem 0.6rem 2.5rem; border:1px solid #e5e7eb; border-radius:0.5rem; font-size:0.875rem; color:#374151; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,0.05); outline:none; box-sizing:border-box; font-family:inherit;">
+        <svg style="position:absolute; left:0.9rem; top:50%; transform:translateY(-50%); color:#9ca3af; pointer-events:none;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+
+      <!-- Filter toggle button — mobile only -->
+      <button id="pub-filter-toggle" aria-label="Toggle filters"
+        style="display:none; align-items:center; justify-content:center; padding:0 0.75rem; border:1px solid #e5e7eb; border-radius:0.5rem; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,0.05); cursor:pointer; color:#374151; font-family:inherit; box-sizing:border-box; flex-shrink:0; outline:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+      </button>
     </div>
 
     <!-- Google CSE results only — rendered here -->
@@ -88,7 +96,7 @@
     <div id="pub-browse-section">
 
     <!-- Divider -->
-    <hr style="border:none; border-top:1px solid #f3f4f6; margin-bottom:1.25rem;" />
+    <hr class="pub-divider-top" style="border:none; border-top:1px solid #f3f4f6; margin-bottom:1.25rem;" />
 
     <!-- Filter & Sort Bar -->
     <div class="pub-filter-bar">
@@ -164,7 +172,7 @@
     </div>
 
     <!-- Divider -->
-    <hr style="border:none; border-top:1px solid #f3f4f6; margin-bottom:2rem;" />
+    <hr class="pub-divider-bottom" style="border:none; border-top:1px solid #f3f4f6; margin-bottom:2rem;" />
 
     {% assign sorted_highlights = site.data.highlights | sort: "order" | limit: 3 %}
     {% assign highlight_urls = "" %}

@@ -483,25 +483,14 @@ a:focus {
 
 /* Mobile: stacked rows */
 @media (max-width: 639px) {
-  .pub-filter-bar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-  .pub-filter-bar__label {
-    margin-right: 0;
-    margin-bottom: 0.4rem;
-  }
-  /* Row 2: 3 filter pills side by side */
-  .pub-filter-bar .pub-filter-wrap--stretch {
-    display: flex;
-    flex: 1 1 0;
-  }
-  .pub-filter-bar .pub-filter-wrap--stretch:first-of-type {
-    /* combined row wrapper needed — use a grid trick instead */
-  }
-  /* Put the 3 stretch pills in a single flex row */
-  .pub-filter-bar {
+  #pub-filter-toggle { display: inline-flex !important; }
+  #pub-filter-toggle:focus-visible { outline: 2px solid #111827; outline-offset: 2px; }
+  .pub-filter-bar { display: none; }
+  .pub-divider-top, .pub-divider-bottom { display: none; }
+  .pub-filter-bar.is-open ~ * .pub-divider-bottom,
+  .pub-divider-top.is-open, .pub-divider-bottom.is-open { display: block; }
+
+  .pub-filter-bar.is-open {
     display: grid;
     grid-template-areas:
       "type  date  project"
@@ -510,7 +499,7 @@ a:focus {
     gap: 0.5rem;
     margin-bottom: 0.75rem;
   }
-  .pub-filter-bar__label          { grid-area: label; display: none; }
+  .pub-filter-bar__label          { display: none; }
   .pub-filter-bar .pub-filter-wrap:nth-of-type(1) { grid-area: type; }
   .pub-filter-bar .pub-filter-wrap:nth-of-type(2) { grid-area: date; }
   .pub-filter-bar .pub-filter-wrap:nth-of-type(3) { grid-area: project; }

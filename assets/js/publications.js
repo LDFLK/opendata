@@ -171,6 +171,28 @@ document.addEventListener('DOMContentLoaded', function () {
     sortSelectEl.addEventListener('change', function () {
       currentSort = sortSelectEl.value;
       applyAll();
+      var sortLabel = document.getElementById('label-sort');
+      if (sortLabel) {
+        sortLabel.textContent = sortSelectEl.value === 'default'
+          ? 'Sort'
+          : 'Sort: ' + sortSelectEl.options[sortSelectEl.selectedIndex].text;
+      }
+    });
+  }
+
+  // Filter toggle button (mobile)
+  var filterBtn = document.getElementById('pub-filter-toggle');
+  var filterBar = document.querySelector('.pub-filter-bar');
+  var divTop = document.querySelector('.pub-divider-top');
+  var divBot = document.querySelector('.pub-divider-bottom');
+  if (filterBtn && filterBar) {
+    filterBtn.addEventListener('click', function() {
+      filterBar.classList.toggle('is-open');
+      var open = filterBar.classList.contains('is-open');
+      filterBtn.style.outline = open ? '2px solid #111827' : 'none';
+      filterBtn.style.outlineOffset = '2px';
+      if (divTop) divTop.classList.toggle('is-open', open);
+      if (divBot) divBot.classList.toggle('is-open', open);
     });
   }
 
