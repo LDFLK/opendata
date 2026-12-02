@@ -153,24 +153,38 @@ document.addEventListener('DOMContentLoaded', function () {
     typeSelectEl.addEventListener('change', function () {
       currentType = typeSelectEl.value;
       applyAll();
+      updatePinBadges();
     });
   }
   if (projectSelectEl) {
     projectSelectEl.addEventListener('change', function () {
       currentProject = projectSelectEl.value;
       applyAll();
+      updatePinBadges();
     });
   }
   if (yearSelectEl) {
     yearSelectEl.addEventListener('change', function () {
       currentYear = yearSelectEl.value;
       applyAll();
+      updatePinBadges();
     });
   }
+  function updatePinBadges() {
+    var isDefault = currentSort === 'default'
+      && currentType === 'all'
+      && currentYear === 'all'
+      && currentProject === 'all';
+    document.querySelectorAll('.pub-pin-badge').forEach(function (badge) {
+      badge.style.display = isDefault ? '' : 'none';
+    });
+  }
+
   if (sortSelectEl) {
     sortSelectEl.addEventListener('change', function () {
       currentSort = sortSelectEl.value;
       applyAll();
+      updatePinBadges();
       var sortLabel = document.getElementById('label-sort');
       if (sortLabel) {
         sortLabel.textContent = sortSelectEl.value === 'default'
