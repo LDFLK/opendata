@@ -127,9 +127,14 @@ document.addEventListener('DOMContentLoaded', function () {
     total = items.length;
 
     if (currentSort === 'default') {
-      items.sort(function (a, b) {
-        return originalOrder.indexOf(a) - originalOrder.indexOf(b);
+      var pinnedItems = items.filter(function (c) { return c.querySelector('.pub-pin-badge'); });
+      var restItems   = items.filter(function (c) { return !c.querySelector('.pub-pin-badge'); });
+      restItems.sort(function (a, b) {
+        var dA = a.getAttribute('data-date') || '';
+        var dB = b.getAttribute('data-date') || '';
+        return dB.localeCompare(dA);
       });
+      items = pinnedItems.concat(restItems);
     } else if (currentSort === 'newest' || currentSort === 'oldest') {
       items.sort(function (a, b) {
         var dA = a.getAttribute('data-date') || '';
@@ -148,6 +153,8 @@ document.addEventListener('DOMContentLoaded', function () {
     totalPages = calcTotalPages();
     showPage(1);
   }
+
+  applyAll();
 
   if (typeSelectEl) {
     typeSelectEl.addEventListener('change', function () {
