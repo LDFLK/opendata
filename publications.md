@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Publications"
-description: "Reports and blog articles from the Lanka Data Foundation"
+description: "Publications from Lanka Data Foundation"
 permalink: /publications/
 ---
 
