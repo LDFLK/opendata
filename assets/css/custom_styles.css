@@ -621,7 +621,6 @@ input.gsc-input { background: transparent !important; color: #374151 !important;
 
 /* Publications — empty state */
 .pub-empty-state {
-  display: none;
   text-align: center;
   padding: 3rem 1rem;
   color: #6b7280;

@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function refreshPaginationUI() {
     var isEmpty = total === 0;
-    if (emptyState) emptyState.style.display = isEmpty ? '' : 'none';
+    if (emptyState) emptyState.style.display = isEmpty ? 'block' : 'none';
 
     if (!isEmpty && total > perPage) {
       pagination.style.display  = 'flex';
