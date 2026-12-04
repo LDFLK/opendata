@@ -127,8 +127,13 @@ document.addEventListener('DOMContentLoaded', function () {
     total = items.length;
 
     if (currentSort === 'default') {
-      var pinnedItems = items.filter(function (c) { return c.querySelector('.pub-pin-badge'); });
-      var restItems   = items.filter(function (c) { return !c.querySelector('.pub-pin-badge'); });
+      var filtersActive = currentType !== 'all' || currentYear !== 'all' || currentProject !== 'all';
+      var pinnedItems = !filtersActive
+        ? items.filter(function (c) { return c.querySelector('.pub-pin-badge'); })
+        : [];
+      var restItems = !filtersActive
+        ? items.filter(function (c) { return !c.querySelector('.pub-pin-badge'); })
+        : items.slice();
       restItems.sort(function (a, b) {
         var dA = a.getAttribute('data-date') || '';
         var dB = b.getAttribute('data-date') || '';
