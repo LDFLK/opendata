@@ -182,7 +182,7 @@
 
     <!-- All Publications Grid — highlighted items rendered first with pin badge -->
     <div class="mb-16" id="pub-cards-section">
-      <p class="text-sm font-semibold text-gray-900 mb-6" style="font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;"><span id="pub-heading-count">{{ total_pubs }}</span> publications</p>
+      <p class="text-sm font-semibold text-gray-900 mb-6" style="font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;"><span id="pub-heading-count">{{ total_pubs }}</span> <span id="pub-heading-label">publication{% if total_pubs != 1 %}s{% endif %}</span></p>
       <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="publications-grid">
 
         <!-- Highlighted cards (pinned to top on initial load) -->
@@ -231,6 +231,12 @@
           {% endunless %}
         {% endfor %}
 
+      </div>
+
+      <!-- Empty state — shown by JS when filters match nothing -->
+      <div id="pub-empty-state" class="pub-empty-state">
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="pub-empty-state__icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <p class="pub-empty-state__title">No publications found</p>
       </div>
 
       <!-- Pagination Controls -->

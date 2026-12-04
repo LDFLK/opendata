@@ -43,17 +43,26 @@ document.addEventListener('DOMContentLoaded', function () {
     return { start: start, end: Math.min(start + perPage, total) };
   }
 
+  var emptyState = document.getElementById('pub-empty-state');
+
   function refreshPaginationUI() {
-    if (total > perPage) {
+    var isEmpty = total === 0;
+    if (emptyState) emptyState.style.display = isEmpty ? '' : 'none';
+
+    if (!isEmpty && total > perPage) {
       pagination.style.display  = 'flex';
       resultsInfo.style.display = 'block';
     } else {
       pagination.style.display  = 'none';
-      resultsInfo.style.display = total > 0 ? 'block' : 'none';
+      resultsInfo.style.display = (!isEmpty && total > 0) ? 'block' : 'none';
     }
     totalEl.textContent = total;
-    var headingCount = document.getElementById('pub-heading-count');
-    if (headingCount) headingCount.textContent = total;
+    var headingEl = document.getElementById('pub-heading-count');
+    var headingRow = headingEl && headingEl.closest('p');
+    if (headingEl) headingEl.textContent = total;
+    if (headingRow) headingRow.style.display = isEmpty ? 'none' : '';
+    var headingLabel = document.getElementById('pub-heading-label');
+    if (headingLabel) headingLabel.textContent = total === 1 ? 'publication' : 'publications';
   }
 
   function showPage(page) {
